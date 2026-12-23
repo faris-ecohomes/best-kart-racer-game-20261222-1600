@@ -166,6 +166,9 @@ canvas.addEventListener('pointerdown', (e) => {
   input.left = x < W * 0.38; input.right = x > W * 0.62;
   input.drift = y > H * 0.72 && (input.left || input.right);
 });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && state.screen === 'race') state.screen = 'pause';
+});
 addEventListener('pointerup', () => {
   if (!shot) { input.left = input.right = input.drift = false; }
 });

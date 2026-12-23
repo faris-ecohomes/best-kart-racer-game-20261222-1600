@@ -197,6 +197,9 @@ function sampleHabits(state, input, seg) {
     const spread = Object.values(h).filter((v) => v > top[1] * 0.55).length;
     state.read = Math.max(0, Math.min(100, state.read + (spread >= 3 ? -0.25 : 1.7)));
   }
+  if (state.read >= 45 && state.readPeak < 45) {
+    state.vexaLine = 'There it is. Your pattern has a shape now.';
+  }
   state.readPeak = Math.max(state.readPeak, state.read);
   if (state.read >= 70 && !state.decision && !state.counter && state.lap >= 1 && p.finished === 0) {
     openDecision(state);
@@ -278,7 +281,8 @@ export function updateRace(state, dt, input) {
   for (const pickSeg of pickSegs) for (const pad of pickSeg.pads) {
     if (Math.abs(pad.x - p.x) < 0.4 && p.boostT < 0.4) {
       p.boostT = 1.1; p.boostMeter = Math.min(100, p.boostMeter + 10);
-      say(state, 'Boost pad! The racing line pays.', 1.5);
+      p.coins += 1; // pads pay a coin: clean lines literally raise top speed
+      say(state, `Boost pad! +1 coin (${p.coins}) — the racing line pays.`, 1.5);
     }
   }
   for (const pickSeg of pickSegs) for (const peel of pickSeg.peels) {

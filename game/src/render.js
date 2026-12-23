@@ -353,6 +353,10 @@ function drawHUD(ctx, state) {
     text(ctx, 'outside line at the sharp bend', 1020, 460, 11, '#7d90c4');
   }
 
+  if (p.offroad && state.screen === 'race') {
+    panel(ctx, 540, 96, 200, 30, 'rgba(110,60,10,0.88)');
+    text(ctx, '⚠ OFFROAD — grip gone', W / 2, 112, 14, '#ffd23f', 'center');
+  }
   if (state.messageT > 0 && state.message) {
     ctx.font = 'bold 17px Verdana, "DejaVu Sans", sans-serif';
     const tw = ctx.measureText(state.message).width + 36;
